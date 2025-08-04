@@ -20,6 +20,9 @@ public class PasswordResetService {
     @Autowired
     UserRepository userRepository;
 
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
     public String createResetToken(String email) {
         User user = userRepository.findByUsername(email)
                 .orElseThrow(() -> new RuntimeException("Email not found"));
@@ -33,7 +36,7 @@ public class PasswordResetService {
         return passwordResetToken.getToken();
     }
 
-    public void resetPassword(String token, String newPassword, PasswordEncoder encoder) {
+    public void resetPassword(String token, String newPassword) {
         PasswordResetToken resetToken = passwordResetRepository.findByToken(token)
                 .orElseThrow(() -> new RuntimeException("Invalid reset token"));
 
@@ -42,7 +45,7 @@ public class PasswordResetService {
         }
 
         User user = resetToken.getUser();
-        user.setPassword(encoder.encode(newPassword));
+        user.setPassword(passwordEncoder.encode(newPassword));
         userRepository.save(user);
         passwordResetRepository.delete(resetToken);
     }

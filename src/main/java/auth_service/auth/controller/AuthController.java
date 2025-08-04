@@ -15,7 +15,6 @@ public class AuthController {
 
     @Autowired AuthService authService;
     @Autowired private PasswordResetService resetService;
-    @Autowired private PasswordEncoder passwordEncoder;
 
     @PostMapping("/login")
     public ResponseEntity<ApiResponse<LoginResponse>> login(@RequestBody LoginRequest request) {
@@ -47,7 +46,7 @@ public class AuthController {
 
     @PostMapping("/reset-password")
     public ResponseEntity<ApiResponse<String>> resetPassword(@RequestBody ResetPasswordRequest request) {
-        resetService.resetPassword(request.getToken(), request.getNewPassword(), passwordEncoder);
+        resetService.resetPassword(request.getToken(), request.getNewPassword());
         return ResponseEntity.ok(ApiResponse.success("Password reset successful"));
     }
 
