@@ -11,6 +11,7 @@ import auth_service.auth.security.JwtService;
 import auth_service.auth.security.RefreshTokenService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
@@ -49,7 +50,7 @@ public class AuthService {
             return new LoginResponse(accessToken, refreshToken.getToken());
 
         } catch (AuthenticationException ex) {
-            throw new RuntimeException("Invalid username or password");
+            throw new BadCredentialsException("Invalid username or password");
         }
     }
 
